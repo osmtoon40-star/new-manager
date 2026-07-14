@@ -254,25 +254,21 @@ export const Register: React.FC = () => {
               <span className="text-[13px] font-semibold text-slate-700 flex items-center gap-0.5">
                 Gender <span className="font-bold text-red-500" aria-hidden="true">*</span>
               </span>
-              <div className="grid grid-cols-3 gap-2">
-                {GENDER_OPTIONS.map((option) => {
-                  const Icon = option === 'Male' ? User : option === 'Female' ? User : User;
-                  return (
-                    <label
-                      key={option}
-                      className="relative flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-[12px] font-semibold text-slate-600 transition-all duration-200 has-[:checked]:border-[#0B2147] has-[:checked]:bg-[#0B2147]/5 has-[:checked]:text-[#0B2147] has-[:checked]:shadow-sm hover:border-slate-300"
-                    >
-                      <input
-                        type="radio"
-                        value={option}
-                        className="sr-only"
-                        {...register('gender')}
-                      />
-                      <Icon className="h-5 w-5 text-slate-400 has-[:checked]:text-[#0B2147]" />
-                      <span>{option}</span>
-                    </label>
-                  );
-                })}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+                {GENDER_OPTIONS.map((option) => (
+                  <label
+                    key={option}
+                    className="flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-slate-600 select-none"
+                  >
+                    <input
+                      type="radio"
+                      value={option}
+                      className="h-3.5 w-3.5 border-[rgba(11,33,71,0.30)] text-[#0B2147] focus:ring-[#0B2147] cursor-pointer accent-[#0B2147]"
+                      {...register('gender')}
+                    />
+                    {option}
+                  </label>
+                ))}
               </div>
               {errors.gender && (
                 <p className="text-[11px] font-medium text-red-500 mt-0.5 pl-1" role="alert">
