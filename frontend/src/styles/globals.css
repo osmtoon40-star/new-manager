@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  --color-brand-50: #f0f7ff;
+  --color-brand-100: #e0effe;
+  --color-brand-200: #bae0fd;
+  --color-brand-300: #7cc4fc;
+  --color-brand-400: #38a7f9;
+  --color-brand-500: #0e8ceb;
+  --color-brand-600: #026ec7;
+  --color-brand-700: #0358a1;
+  --color-brand-800: #074b83;
+  --color-brand-900: #0c406e;
+  --color-brand-950: #082949;
+}
+
+/* Custom Base styles */
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased font-sans;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Fix React DatePicker default input styling */
+.react-datepicker-wrapper {
+  width: 100% !important;
+}
+
+/* Smooth transition defaults for inputs */
+input, select, textarea, button {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* ── Form Field Border Enhancement ── */
+/* Default border for all form controls uses primary blue at subtle opacity */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+input:not([type]),
+select,
+textarea {
+  border-color: rgba(11, 33, 71, 0.25) !important;
+  border-width: 1.5px !important;
+}
+
+/* Hover state: slightly stronger primary blue */
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="tel"]:hover,
+input[type="number"]:hover,
+input[type="url"]:hover,
+input[type="date"]:hover,
+input:not([type]):hover,
+select:hover,
+textarea:hover {
+  border-color: rgba(11, 33, 71, 0.45) !important;
+}
+
+/* Focus state: primary blue border + soft focus ring */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="date"]:focus,
+input:not([type]):focus,
+select:focus,
+textarea:focus {
+  border-color: #0B2147 !important;
+  box-shadow: 0 0 0 3px rgba(11, 33, 71, 0.10) !important;
+  outline: none !important;
+}
+
+/* Radio buttons: primary blue accent */
+input[type="radio"] {
+  accent-color: #0B2147;
+  border-color: rgba(11, 33, 71, 0.30);
+}
+
+/* Checkboxes: primary blue accent */
+input[type="checkbox"] {
+  accent-color: #0B2147;
+  border-color: rgba(11, 33, 71, 0.30);
+}
+
+/* Custom PhoneInput styling overrides */
+.PhoneInputInput {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  height: 100%;
+  width: 100%;
+  color: inherit;
+  font-size: inherit;
+  padding: 0 !important;
+}
+
+.PhoneInputCountry {
+  margin-right: 10px;
+}
+
+.PhoneInputCountrySelect {
+  cursor: pointer;
+}
+
