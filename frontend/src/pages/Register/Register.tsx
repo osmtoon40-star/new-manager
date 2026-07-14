@@ -17,7 +17,7 @@ import Select from '../../components/inputs/Select';
 import AuthPanelIllustration from '../../components/illustrations/AuthPanelIllustration';
 import { GENDER_OPTIONS, NATIONALITY_OPTIONS, COUNTRY_OPTIONS, INDIA_STATE_OPTIONS, US_STATE_OPTIONS, UK_STATE_OPTIONS, CANADA_STATE_OPTIONS, AUSTRALIA_STATE_OPTIONS } from '../../constants';
 
-const sec = 'rounded-2xl bg-white/80 backdrop-blur-[1px] border border-slate-100/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-2.5 flex flex-col gap-1.5';
+const sec = 'rounded-2xl bg-white/80 border border-slate-100/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-2.5 flex flex-col gap-1.5';
 const secTitle = 'flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 border-b border-slate-100 pb-0.5';
 const grid2 = 'grid grid-cols-2 gap-x-1.5 gap-y-1';
 const grid3 = 'grid grid-cols-3 gap-x-1.5 gap-y-1';
@@ -110,7 +110,7 @@ export const Register: React.FC = () => {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[1040px] bg-[rgba(255,255,255,0.96)] backdrop-blur-[18px] rounded-[28px] shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.8)_inset] border border-[rgba(203,213,228,0.55)] p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+      className="w-full max-w-[1040px] bg-[rgba(255,255,255,0.96)] backdrop-blur-[8px] rounded-[28px] shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.8)_inset] border border-[rgba(203,213,228,0.55)] p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
       <div className="lg:col-span-7 flex flex-col gap-3 relative">
         <div className="absolute top-16 -left-8 w-[300px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(11,33,71,0.04)_0%,transparent_65%)] blur-[60px] pointer-events-none -z-10" aria-hidden="true" />
         <div className="absolute bottom-32 -right-6 w-[200px] h-[200px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.03)_0%,transparent_65%)] blur-[60px] pointer-events-none -z-10" aria-hidden="true" />
@@ -265,7 +265,7 @@ export const Register: React.FC = () => {
                     <input
                       type="radio"
                       value={option}
-                      className="h-4 w-4 appearance-none rounded-full border-2 border-[rgba(11,33,71,0.25)] bg-white checked:border-[#0B2147] checked:bg-[radial-gradient(circle,#0B2147_4px,transparent_4px)] focus:ring-2 focus:ring-[#0B2147]/20 focus:outline-hidden cursor-pointer transition-all duration-150"
+                      className="h-4 w-4 appearance-none rounded-full border-2 border-[rgba(11,33,71,0.25)] bg-white checked:border-[#0B2147] checked:bg-[radial-gradient(circle,#0B2147_4px,transparent_4px)] focus:ring-2 focus:ring-[#0B2147]/20 focus:outline-hidden cursor-pointer transition-colors duration-150"
                       {...register('gender')}
                     />
                     {option}
@@ -374,7 +374,7 @@ export const Register: React.FC = () => {
                   id="address"
                   rows={1}
                   placeholder="Enter complete residential address"
-                  className={`w-full min-h-[70px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] pl-[44px] pr-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
+                  className={`w-full min-h-[70px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] pl-[44px] pr-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-colors placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
                   errors.address
                     ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100'
                     : dirtyFields.address && !errors.address
@@ -492,7 +492,7 @@ export const Register: React.FC = () => {
               <label className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-200/60 bg-slate-50 px-3.5 py-1.5 transition-colors">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 appearance-none rounded border-2 border-[rgba(11,33,71,0.30)] bg-white checked:border-[#0B2147] checked:bg-[#0B2147] focus:ring-2 focus:ring-[#0B2147]/20 focus:outline-hidden cursor-pointer transition-all duration-150"
+                  className="h-4 w-4 appearance-none rounded border-2 border-[rgba(11,33,71,0.30)] bg-white checked:border-[#0B2147] checked:bg-[#0B2147] focus:ring-2 focus:ring-[#0B2147]/20 focus:outline-hidden cursor-pointer transition-colors duration-150"
                   {...register('acceptTerms')}
                 />
                 <span className="text-[12.5px] text-slate-600 leading-snug">
@@ -547,7 +547,7 @@ export const Register: React.FC = () => {
         </form>
       </div>
 
-      <div className="lg:col-span-4 lg:col-start-9 rounded-[22px] p-5 lg:p-6 flex flex-col gap-5 bg-gradient-to-br from-white via-[#f4f8ff] to-[#e8f0fb] border border-[rgba(203,213,228,0.50)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_4px_16px_rgba(11,33,71,0.07),0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-250 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_8px_24px_rgba(11,33,71,0.10),0_1px_3px_rgba(0,0,0,0.06)]">
+      <div className="lg:col-span-4 lg:col-start-9 rounded-[22px] p-5 lg:p-6 flex flex-col gap-5 bg-gradient-to-br from-white via-[#f4f8ff] to-[#e8f0fb] border border-[rgba(203,213,228,0.50)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_4px_16px_rgba(11,33,71,0.07),0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden transition-shadow duration-250 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_8px_24px_rgba(11,33,71,0.10),0_1px_3px_rgba(0,0,0,0.06)]">
         <div className="flex flex-col gap-2">
           <h2 className="text-[26px] font-extrabold text-slate-950 leading-[1.2] tracking-[-0.02em]">
             Employee Registration

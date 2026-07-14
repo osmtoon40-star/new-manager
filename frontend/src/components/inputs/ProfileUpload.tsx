@@ -60,7 +60,7 @@ export const ProfileUpload: React.FC<ProfileUploadProps> = ({
         <div className="relative flex-shrink-0 h-[60px] w-[60px]">
           {/* Outer pulsing ring when empty */}
           {!hasPhoto && !isDragActive && (
-            <span className="absolute inset-0 rounded-full border-2 border-blue-300/50 animate-ping opacity-30 pointer-events-none" />
+            <span className="absolute inset-0 rounded-full border-2 border-blue-300/20 pointer-events-none" />
           )}
 
           <div className="relative h-full w-full rounded-full overflow-hidden shadow-md ring-2 ring-white">
