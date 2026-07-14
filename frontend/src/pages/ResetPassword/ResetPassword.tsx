@@ -144,7 +144,7 @@ export const ResetPassword: React.FC = () => {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
-      className="w-full max-w-[820px] bg-white rounded-[24px] shadow-[0_2px_8px_rgba(0,0,0,0.08),0_8px_24px_rgba(0,0,0,0.15),0_32px_80px_rgba(11,33,71,0.25)] border border-[rgba(255,255,255,0.06)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+      className="w-full max-w-[820px] bg-white rounded-[24px] shadow-[0_30px_80px_rgba(0,0,0,0.18),0_1px_3px_rgba(0,0,0,0.04)] border border-[rgba(255,255,255,0.06)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
     >
       <div className="lg:col-span-8 flex flex-col justify-center gap-5 py-1 sm:px-2">
         {step === 'otp' ? (
