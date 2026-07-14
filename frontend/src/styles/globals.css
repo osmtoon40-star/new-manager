@@ -22,13 +22,13 @@
 @layer base {
   body {
     @apply text-slate-900 antialiased font-sans;
-    background-color: #F4F8FD;
+    background-color: #F5F8FD;
     background-image:
-      radial-gradient(ellipse at 15% 10%, rgba(37,99,235,0.07) 0%, transparent 60%),
-      radial-gradient(ellipse at 50% 50%, rgba(37,99,235,0.05) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 90%, rgba(37,99,235,0.04) 0%, transparent 50%),
-      linear-gradient(160deg, rgba(11,33,71,0.015) 0%, transparent 30%, transparent 70%, rgba(14,140,235,0.015) 100%),
-      radial-gradient(circle at 1px 1px, rgba(11,33,71,0.025) 1px, transparent 0);
+      radial-gradient(ellipse at 15% 8%, rgba(37,99,235,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(37,99,235,0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(37,99,235,0.06) 0%, transparent 50%),
+      linear-gradient(160deg, rgba(11,33,71,0.02) 0%, transparent 30%, transparent 70%, rgba(14,140,235,0.02) 100%),
+      radial-gradient(circle at 1px 1px, rgba(11,33,71,0.03) 1px, transparent 0);
     background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px;
     background-attachment: fixed;
   }
@@ -61,7 +61,7 @@ input, select, textarea, button {
 }
 
 /* ── Form Field Border Enhancement ── */
-/* Default border for all form controls uses primary blue at subtle opacity */
+/* Default border: light blue-gray for a clean, premium look */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -72,11 +72,11 @@ input[type="date"],
 input:not([type]),
 select,
 textarea {
-  border-color: rgba(11, 33, 71, 0.25) !important;
+  border-color: rgba(148, 163, 184, 0.30) !important;
   border-width: 1.5px !important;
 }
 
-/* Hover state: slightly stronger primary blue */
+/* Hover state: slightly more visible border */
 input[type="text"]:hover,
 input[type="email"]:hover,
 input[type="password"]:hover,
@@ -87,10 +87,10 @@ input[type="date"]:hover,
 input:not([type]):hover,
 select:hover,
 textarea:hover {
-  border-color: rgba(11, 33, 71, 0.45) !important;
+  border-color: rgba(148, 163, 184, 0.55) !important;
 }
 
-/* Focus state: primary blue border + soft focus ring + elevation */
+/* Focus state: brand blue border + soft blue glow ring */
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus,
@@ -102,11 +102,11 @@ input:not([type]):focus,
 select:focus,
 textarea:focus {
   border-color: #0B2147 !important;
-  border-width: 2px !important;
+  border-width: 1.5px !important;
   box-shadow:
-    0 0 0 1.5px rgba(11, 33, 71, 0.25),
-    0 0 0 4px rgba(11, 33, 71, 0.07),
-    0 2px 6px rgba(11, 33, 71, 0.06) !important;
+    0 0 0 1.5px rgba(37, 99, 235, 0.18),
+    0 0 0 4px rgba(37, 99, 235, 0.06),
+    0 1px 3px rgba(11, 33, 71, 0.05) !important;
   outline: none !important;
 }
 

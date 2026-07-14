@@ -38,7 +38,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                 ? 'border-red-500 text-red-900 bg-white focus:border-red-500 focus:ring-2 focus:ring-red-100' 
                 : success
                   ? 'border-emerald-500 text-slate-900 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100'
-                  : 'border-[rgba(11,33,71,0.25)] text-slate-900 hover:border-[rgba(11,33,71,0.45)] focus:border-[#0B2147] focus:ring-2 focus:ring-[rgba(11,33,71,0.10)] focus:shadow-[0_1px_3px_rgba(11,33,71,0.06)]'
+                  : 'border-[rgba(148,163,184,0.30)] text-slate-900 hover:border-[rgba(148,163,184,0.55)] focus:border-[#0B2147] focus:ring-2 focus:ring-[rgba(37,99,235,0.10)] focus:shadow-[0_1px_3px_rgba(11,33,71,0.05)]'
               }
               disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed
               ${className}

@@ -108,9 +108,9 @@ export const Register: React.FC = () => {
     <>
       {/* Background accents */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-48 -left-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.06)_0%,transparent_65%)] blur-[120px]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.04)_0%,transparent_65%)] blur-[120px]" />
-        <div className="absolute -bottom-48 -right-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.03)_0%,transparent_65%)] blur-[120px]" />
+        <div className="absolute -top-48 -left-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.10)_0%,transparent_65%)] blur-[120px]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.07)_0%,transparent_65%)] blur-[120px]" />
+        <div className="absolute -bottom-48 -right-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.05)_0%,transparent_65%)] blur-[120px]" />
       </div>
 
     <motion.div
@@ -373,12 +373,12 @@ export const Register: React.FC = () => {
                 id="address"
                 rows={3}
                 placeholder="Enter complete residential address"
-                className={`w-full min-h-[90px] resize-y rounded-lg border border-[rgba(11,33,71,0.25)] px-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
+                className={`w-full min-h-[90px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] px-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
                   errors.address
                     ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100'
                     : dirtyFields.address && !errors.address
                       ? 'border-emerald-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100'
-                      : 'hover:border-[rgba(11,33,71,0.45)] focus:border-[#0B2147] focus:ring-2 focus:ring-[rgba(11,33,71,0.10)]'
+                      : 'hover:border-[rgba(148,163,184,0.55)] focus:border-[#0B2147] focus:ring-2 focus:ring-[rgba(37,99,235,0.10)]'
                 }`}
                 maxLength={100}
                 onPaste={(e) => {
