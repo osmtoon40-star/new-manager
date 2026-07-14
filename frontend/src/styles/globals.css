@@ -23,43 +23,60 @@
   body {
     @apply text-slate-900 antialiased font-sans;
 
-    /* Warm-toned light-to-deep gradient with visible organic noise/mesh */
-    background-color: #FCF3E8;
+    /* Brand navy base — premium deep backdrop for luminous warm glows */
+    background-color: #0B2147;
 
     background-image:
 
-      /* Visible organic grain — warm peachy/amber mesh */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+      /* Organic grain — visible texture for depth and sophistication */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
 
-      /* Warm peach/amber glow — upper-left bright zone */
+      /* Primary warm luminous glow — large amber/peach bloom from upper-left */
       radial-gradient(
-        ellipse 85% 75% at 8% 5%,
-        rgba(255, 238, 220, 0.65) 0%,
-        rgba(250, 225, 200, 0.20) 40%,
+        ellipse 130% 100% at -10% -20%,
+        rgba(255, 220, 175, 0.28) 0%,
+        rgba(255, 200, 155, 0.16) 20%,
+        rgba(230, 185, 140, 0.09) 38%,
+        rgba(200, 170, 130, 0.05) 50%,
         transparent 65%
       ),
 
-      /* Gentle warm mid-section */
+      /* Secondary warm glow — soft cream/peach from upper-center */
       radial-gradient(
-        ellipse 60% 50% at 50% 45%,
-        rgba(242, 215, 190, 0.20) 0%,
+        ellipse 85% 70% at 30% 0%,
+        rgba(255, 235, 210, 0.14) 0%,
+        rgba(240, 210, 175, 0.07) 35%,
         transparent 55%
       ),
 
-      /* Deeper warm bottom-right anchor */
+      /* Tertiary warm accent — subtle amber kiss from top-right */
       radial-gradient(
-        ellipse 70% 65% at 90% 95%,
-        rgba(218, 178, 140, 0.18) 0%,
+        ellipse 60% 65% at 100% 5%,
+        rgba(255, 215, 170, 0.10) 0%,
+        transparent 45%
+      ),
+
+      /* Deep navy concentration — bottom-left anchor */
+      radial-gradient(
+        ellipse 65% 55% at 20% 105%,
+        rgba(5, 12, 28, 0.30) 0%,
+        transparent 52%
+      ),
+
+      /* Deep navy concentration — bottom-right anchor */
+      radial-gradient(
+        ellipse 70% 60% at 85% 105%,
+        rgba(5, 12, 28, 0.25) 0%,
         transparent 50%
       ),
 
-      /* Light-to-deep vertical transition */
+      /* Overall direction — reinforce warm-to-cool diagonal sweep */
       linear-gradient(
-        180deg,
-        rgba(255, 248, 238, 0.30) 0%,
-        transparent 30%,
-        transparent 70%,
-        rgba(210, 170, 130, 0.08) 100%
+        155deg,
+        rgba(255, 240, 220, 0.06) 0%,
+        transparent 40%,
+        rgba(5, 12, 28, 0.10) 70%,
+        rgba(5, 12, 28, 0.20) 100%
       );
 
     background-size:
@@ -67,9 +84,13 @@
       100% 100%,
       100% 100%,
       100% 100%,
+      100% 100%,
+      100% 100%,
       100% 100%;
     background-repeat:
       repeat,
+      no-repeat,
+      no-repeat,
       no-repeat,
       no-repeat,
       no-repeat,
