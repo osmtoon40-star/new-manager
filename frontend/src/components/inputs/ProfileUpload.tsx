@@ -43,31 +43,31 @@ export const ProfileUpload: React.FC<ProfileUploadProps> = ({
           group relative flex items-center gap-4 rounded-2xl border-2 border-dashed
           px-4 py-3 cursor-pointer transition-all duration-200 ease-out overflow-hidden
           ${isDragActive
-            ? 'border-[#0B2147]/50 bg-blue-50/60 scale-[1.01]'
+            ? 'border-[#0B2147]/50 bg-[#0B2147]/5 scale-[1.01]'
             : hasPhoto
               ? 'border-emerald-300 bg-emerald-50/30 hover:border-emerald-400 hover:bg-emerald-50/50'
-              : 'border-[#C8D8EC] bg-gradient-to-br from-slate-50 to-blue-50/40 hover:border-[#0B2147]/30 hover:bg-blue-50/40'
+              : 'border-[#C8D8EC] bg-gradient-to-br from-slate-50 to-[#EEF2F8] hover:border-[#0B2147]/30 hover:bg-[#0B2147]/5'
           }
         `}
       >
         <input {...getInputProps()} />
 
         {/* Decorative blobs */}
-        <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-blue-100/30" />
+        <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-[#0B2147]/[0.06]" />
         <div className="pointer-events-none absolute -left-4 -bottom-5 h-14 w-14 rounded-full bg-slate-100/50" />
 
         {/* ── Avatar Circle ── */}
         <div className="relative flex-shrink-0 h-[60px] w-[60px]">
           {/* Outer pulsing ring when empty */}
           {!hasPhoto && !isDragActive && (
-            <span className="absolute inset-0 rounded-full border-2 border-blue-300/20 pointer-events-none" />
+            <span className="absolute inset-0 rounded-full border-2 border-[#0B2147]/15 pointer-events-none" />
           )}
 
           <div className="relative h-full w-full rounded-full overflow-hidden shadow-md ring-2 ring-white">
             {hasPhoto ? (
               <img src={previewUrl!} alt="Profile Preview" className="w-full h-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-500 to-blue-700">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1A3A6B] to-[#0B2147]">
                 <User className="h-7 w-7 text-white/80" strokeWidth={1.5} />
               </div>
             )}
@@ -79,7 +79,7 @@ export const ProfileUpload: React.FC<ProfileUploadProps> = ({
           </div>
 
           {/* Camera badge */}
-          <span className="absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-white bg-blue-600 shadow-sm">
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-white bg-[#1A3A6B] shadow-sm">
             <Camera className="h-2.5 w-2.5 text-white" />
           </span>
         </div>
@@ -104,10 +104,10 @@ export const ProfileUpload: React.FC<ProfileUploadProps> = ({
         <div className={`
           flex-shrink-0 flex items-center justify-center h-9 w-9 rounded-full transition-all duration-200
           ${isDragActive
-            ? 'bg-blue-500 text-white'
+            ? 'bg-[#1A3A6B] text-white'
             : hasPhoto
               ? 'bg-emerald-100 text-emerald-600'
-              : 'bg-blue-100 text-blue-500 group-hover:bg-blue-200 group-hover:text-blue-700'
+              : 'bg-[#0B2147]/10 text-[#1A3A6B] group-hover:bg-[#0B2147]/15 group-hover:text-[#0B2147]'
           }
         `}>
           {hasPhoto ? (
