@@ -17,10 +17,10 @@ import Select from '../../components/inputs/Select';
 import AuthPanelIllustration from '../../components/illustrations/AuthPanelIllustration';
 import { GENDER_OPTIONS, NATIONALITY_OPTIONS, COUNTRY_OPTIONS, INDIA_STATE_OPTIONS, US_STATE_OPTIONS, UK_STATE_OPTIONS, CANADA_STATE_OPTIONS, AUSTRALIA_STATE_OPTIONS } from '../../constants';
 
-const sec = 'flex flex-col gap-2';
-const secTitle = 'text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 border-b border-slate-100 pb-1';
-const grid2 = 'grid grid-cols-2 gap-x-3 gap-y-2';
-const grid3 = 'grid grid-cols-3 gap-x-3 gap-y-2';
+const sec = 'flex flex-col gap-1.5';
+const secTitle = 'text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 border-b border-slate-100 pb-0.5';
+const grid2 = 'grid grid-cols-2 gap-x-2 gap-y-1.5';
+const grid3 = 'grid grid-cols-3 gap-x-2 gap-y-1.5';
 
 export const Register: React.FC = () => {
   const navigate = useNavigate();
@@ -110,10 +110,10 @@ export const Register: React.FC = () => {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[1180px] bg-[rgba(255,255,255,0.96)] backdrop-blur-[18px] rounded-[28px] shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.8)_inset] border border-[rgba(203,213,228,0.55)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-      <div className="lg:col-span-8 flex flex-col gap-3.5 lg:pr-2">
-        <div className="flex flex-col gap-1.5 border-b border-slate-100/80 pb-3.5 mt-1">
-          <h1 className="text-[36px] font-extrabold text-[#0F172A] leading-[1.15] tracking-[-0.02em]">
+      className="w-full max-w-[1040px] bg-[rgba(255,255,255,0.96)] backdrop-blur-[18px] rounded-[28px] shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.8)_inset] border border-[rgba(203,213,228,0.55)] p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+      <div className="lg:col-span-7 flex flex-col gap-3">
+        <div className="flex flex-col gap-1 border-b border-slate-100/80 pb-2.5 mt-1">
+          <h1 className="text-[30px] font-extrabold text-[#0F172A] leading-[1.2] tracking-[-0.02em]">
             Create an account
           </h1>
           <p className="text-[13px] font-normal text-[#4E6380] leading-relaxed">
@@ -121,7 +121,7 @@ export const Register: React.FC = () => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3.5">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2.5">
           <Controller
             name="profilePicture"
             control={control}
@@ -363,9 +363,9 @@ export const Register: React.FC = () => {
               </label>
               <textarea
                 id="address"
-                rows={3}
+                rows={2}
                 placeholder="Enter complete residential address"
-                className={`w-full min-h-[90px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] px-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
+                className={`w-full min-h-[70px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] px-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
                   errors.address
                     ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100'
                     : dirtyFields.address && !errors.address
@@ -475,9 +475,9 @@ export const Register: React.FC = () => {
             </div>
           </section>
 
-          <div className="flex flex-col gap-2 pt-3 border-t border-slate-100">
-            <div className="flex flex-col gap-0.5">
-              <label className="flex cursor-pointer items-center gap-2.5 rounded-full border border-slate-200/60 bg-slate-50 px-4 py-2 transition-colors">
+          <div className="flex flex-col gap-1.5 pt-2.5 border-t border-slate-100">
+            <div className="flex flex-col gap-0">
+              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-200/60 bg-slate-50 px-3.5 py-1.5 transition-colors">
                 <input
                   type="checkbox"
                   className="h-4 w-4 cursor-pointer rounded border-[rgba(11,33,71,0.30)] text-[#0B2147] focus:ring-[#0B2147] accent-[#0B2147]"
@@ -510,7 +510,7 @@ export const Register: React.FC = () => {
             <button
               type="submit"
               disabled={isPending}
-              className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2147] [background-image:linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,transparent_100%)] hover:bg-[#0d2a56] px-8 text-[14px] font-semibold text-white shadow-[0_2px_8px_rgba(11,33,71,0.28),0_1px_2px_rgba(11,33,71,0.20)] transition-all duration-200 ease-out hover:-translate-y-[1px] hover:shadow-[0_6px_20px_rgba(11,33,71,0.32),0_2px_6px_rgba(11,33,71,0.18)] active:translate-y-0 active:scale-[0.99] active:shadow-[0_1px_4px_rgba(11,33,71,0.20)] disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none cursor-pointer"
+              className="flex h-[40px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2147] [background-image:linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,transparent_100%)] hover:bg-[#0d2a56] px-8 text-[13px] font-semibold text-white shadow-[0_2px_8px_rgba(11,33,71,0.28),0_1px_2px_rgba(11,33,71,0.20)] transition-all duration-200 ease-out hover:-translate-y-[1px] hover:shadow-[0_6px_20px_rgba(11,33,71,0.32),0_2px_6px_rgba(11,33,71,0.18)] active:translate-y-0 active:scale-[0.99] active:shadow-[0_1px_4px_rgba(11,33,71,0.20)] disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none cursor-pointer"
             >
               {isPending ? (
                 <>
@@ -535,17 +535,17 @@ export const Register: React.FC = () => {
         </form>
       </div>
 
-      <div className="lg:col-span-4 rounded-[22px] p-6 lg:p-9 flex flex-col gap-6 bg-gradient-to-br from-white via-[#f4f8ff] to-[#e8f0fb] border border-[rgba(203,213,228,0.50)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_4px_16px_rgba(11,33,71,0.07),0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-250 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_8px_24px_rgba(11,33,71,0.10),0_1px_3px_rgba(0,0,0,0.06)]">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-[34px] font-extrabold text-slate-950 leading-[1.15] tracking-[-0.02em]">
+      <div className="lg:col-span-4 lg:col-start-9 rounded-[22px] p-5 lg:p-6 flex flex-col gap-5 bg-gradient-to-br from-white via-[#f4f8ff] to-[#e8f0fb] border border-[rgba(203,213,228,0.50)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_4px_16px_rgba(11,33,71,0.07),0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-250 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_8px_24px_rgba(11,33,71,0.10),0_1px_3px_rgba(0,0,0,0.06)]">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-[26px] font-extrabold text-slate-950 leading-[1.2] tracking-[-0.02em]">
             Employee Registration
           </h2>
-          <p className="text-[13.5px] font-medium text-[#4E6380] leading-relaxed max-w-[300px]">
+          <p className="text-[13px] font-medium text-[#4E6380] leading-relaxed">
             Create your employee account securely in under a minute.
           </p>
         </div>
 
-        <div className="mt-2 scale-[1.08] origin-bottom">
+        <div className="mt-1 scale-[0.95] origin-bottom">
           <AuthPanelIllustration />
         </div>
       </div>
