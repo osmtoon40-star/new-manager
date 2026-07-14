@@ -83,7 +83,7 @@ export const CustomPhoneInput: React.FC<CustomPhoneInputProps> = ({
               ? 'border-red-500 text-red-900 bg-white focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-100'
               : success
                 ? 'border-emerald-500 text-slate-900 bg-white focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100'
-                : 'border-[rgba(11,33,71,0.25)] text-slate-900 hover:border-[rgba(11,33,71,0.45)] focus-within:border-[#0B2147] focus-within:ring-2 focus-within:ring-[rgba(11,33,71,0.10)]'
+                : 'border-[rgba(11,33,71,0.25)] text-slate-900 hover:border-[rgba(11,33,71,0.45)] focus-within:border-[#0B2147] focus-within:ring-2 focus-within:ring-[rgba(11,33,71,0.10)] focus-within:shadow-[0_1px_3px_rgba(11,33,71,0.06)]'
             }
           `}
         />
