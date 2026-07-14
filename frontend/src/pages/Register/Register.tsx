@@ -108,16 +108,16 @@ export const Register: React.FC = () => {
     <>
       {/* Background accents */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-40 -left-20 w-[700px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(11,33,71,0.04)_0%,transparent_65%)] blur-3xl" />
-        <div className="absolute -bottom-40 -right-20 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(14,140,235,0.025)_0%,transparent_65%)] blur-3xl" />
-        <div className="absolute top-1/2 right-0 translate-y-[-50%] w-[500px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(11,33,71,0.02)_0%,transparent_65%)] blur-3xl" />
+        <div className="absolute -top-48 -left-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.06)_0%,transparent_65%)] blur-[120px]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.04)_0%,transparent_65%)] blur-[120px]" />
+        <div className="absolute -bottom-48 -right-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.03)_0%,transparent_65%)] blur-[120px]" />
       </div>
 
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
-      className="w-full max-w-[1180px] bg-white rounded-[22px] shadow-[0_1px_3px_rgba(11,33,71,0.04),0_4px_12px_rgba(11,33,71,0.06),0_20px_40px_-12px_rgba(11,33,71,0.10)] border border-[rgba(11,33,71,0.04)] p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_1px_3px_rgba(11,33,71,0.04),0_6px_16px_rgba(11,33,71,0.08),0_30px_50px_-12px_rgba(11,33,71,0.14)]"
+      className="w-full max-w-[1180px] bg-white rounded-[24px] shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.05),0_32px_80px_rgba(37,99,235,0.10)] border border-[rgba(37,99,235,0.08)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06),0_40px_100px_rgba(37,99,235,0.12)]"
     >
       <div className="lg:col-span-8 flex flex-col gap-3.5 lg:pr-2">
         <div className="flex flex-col gap-0.5 border-b border-slate-100 pb-3 mt-1">
@@ -518,7 +518,7 @@ export const Register: React.FC = () => {
             <button
               type="submit"
               disabled={isPending}
-              className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2147] hover:bg-[#0B2147]/90 px-8 text-[14px] font-semibold text-white shadow-[0_1px_3px_rgba(11,33,71,0.10)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(11,33,71,0.15),0_1px_3px_rgba(11,33,71,0.10)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-400 cursor-pointer"
+              className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2147] [background-image:linear-gradient(to_bottom,rgba(255,255,255,0.06),transparent)] hover:bg-[#0B2147]/90 px-8 text-[14px] font-semibold text-white shadow-[0_1px_3px_rgba(11,33,71,0.10)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(11,33,71,0.15),0_1px_3px_rgba(11,33,71,0.10)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-400 cursor-pointer"
             >
               {isPending ? (
                 <>
@@ -543,7 +543,7 @@ export const Register: React.FC = () => {
         </form>
       </div>
 
-      <div className="lg:col-span-4 rounded-[18px] p-6 lg:p-8 flex flex-col gap-6 bg-gradient-to-br from-[#f0f7ff] via-[#f3f8ff] to-[#e8f2fc] border border-[rgba(11,33,71,0.04)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_4px_12px_rgba(11,33,71,0.06)] overflow-hidden transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_16px_rgba(11,33,71,0.08)]">
+      <div className="lg:col-span-4 rounded-[20px] p-6 lg:p-9 flex flex-col gap-6 bg-gradient-to-br from-[#eef4fe] via-[#f3f8ff] to-[#e6effa] border border-[rgba(37,99,235,0.06)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_12px_rgba(37,99,235,0.06),0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_6px_16px_rgba(37,99,235,0.08),0_1px_3px_rgba(15,23,42,0.04)]">
         <div className="flex flex-col gap-4">
           <h2 className="text-[38px] font-extrabold text-slate-950 leading-tight">
             Employee Registration
