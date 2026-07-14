@@ -28,8 +28,8 @@
 
     background-image:
 
-      /* Organic noise/mesh — peachy grain visible without dark suppression */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E"),
+      /* Organic noise/mesh — visible peachy/amber grain texture */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E"),
 
       /* Warm peach/cream bloom — upper-left luminous zone */
       radial-gradient(
@@ -54,15 +54,24 @@
         transparent 50%
       ),
 
+      /* Warm gradient from top — cream brightens to rich amber/peach, fading toward middle */
+      linear-gradient(
+        180deg,
+        #FCF3E8 0%,
+        #F5DCC8 16%,
+        #EDCDB0 28%,
+        rgba(237, 205, 176, 0.45) 40%,
+        transparent 52%
+      ),
+
       /* Brand navy rising from bottom — light to deep, warm to cool */
       linear-gradient(
-        170deg,
-        transparent 38%,
-        rgba(11, 33, 71, 0.08) 52%,
-        rgba(11, 33, 71, 0.20) 62%,
-        rgba(11, 33, 71, 0.40) 72%,
-        rgba(11, 33, 71, 0.65) 84%,
-        rgba(11, 33, 71, 0.88) 93%,
+        180deg,
+        transparent 48%,
+        rgba(11, 33, 71, 0.08) 56%,
+        rgba(11, 33, 71, 0.22) 65%,
+        rgba(11, 33, 71, 0.45) 75%,
+        rgba(11, 33, 71, 0.70) 86%,
         #0B2147 100%
       );
 
@@ -71,9 +80,11 @@
       100% 100%,
       100% 100%,
       100% 100%,
+      100% 100%,
       100% 100%;
     background-repeat:
       repeat,
+      no-repeat,
       no-repeat,
       no-repeat,
       no-repeat,
