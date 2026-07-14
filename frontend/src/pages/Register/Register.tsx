@@ -17,10 +17,10 @@ import Select from '../../components/inputs/Select';
 import AuthPanelIllustration from '../../components/illustrations/AuthPanelIllustration';
 import { GENDER_OPTIONS, NATIONALITY_OPTIONS, COUNTRY_OPTIONS, INDIA_STATE_OPTIONS, US_STATE_OPTIONS, UK_STATE_OPTIONS, CANADA_STATE_OPTIONS, AUSTRALIA_STATE_OPTIONS } from '../../constants';
 
-const sec = 'rounded-2xl bg-white/80 backdrop-blur-[1px] border border-slate-100/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-3.5 flex flex-col gap-1.5';
+const sec = 'rounded-2xl bg-white/80 backdrop-blur-[1px] border border-slate-100/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-2.5 flex flex-col gap-1.5';
 const secTitle = 'flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 border-b border-slate-100 pb-0.5';
-const grid2 = 'grid grid-cols-2 gap-x-2 gap-y-1.5';
-const grid3 = 'grid grid-cols-3 gap-x-2 gap-y-1.5';
+const grid2 = 'grid grid-cols-2 gap-x-1.5 gap-y-1';
+const grid3 = 'grid grid-cols-3 gap-x-1.5 gap-y-1';
 
 export const Register: React.FC = () => {
   const navigate = useNavigate();
@@ -114,8 +114,8 @@ export const Register: React.FC = () => {
       <div className="lg:col-span-7 flex flex-col gap-3 relative">
         <div className="absolute top-16 -left-8 w-[300px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(11,33,71,0.04)_0%,transparent_65%)] blur-[60px] pointer-events-none -z-10" aria-hidden="true" />
         <div className="absolute bottom-32 -right-6 w-[200px] h-[200px] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.03)_0%,transparent_65%)] blur-[60px] pointer-events-none -z-10" aria-hidden="true" />
-        <div className="flex flex-col gap-1 border-b border-slate-100/80 pb-2.5 mt-1">
-          <h1 className="text-[30px] font-extrabold text-[#0F172A] leading-[1.2] tracking-[-0.02em]">
+        <div className="flex flex-col gap-1 border-b border-slate-100/80 pb-1.5 mt-1">
+          <h1 className="text-[26px] font-extrabold text-[#0F172A] leading-[1.2] tracking-[-0.02em]">
             Create an account
           </h1>
           <p className="text-[13px] font-normal text-[#4E6380] leading-relaxed">
@@ -123,7 +123,7 @@ export const Register: React.FC = () => {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2.5">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2">
           <Controller
             name="profilePicture"
             control={control}
@@ -265,7 +265,7 @@ export const Register: React.FC = () => {
                     <input
                       type="radio"
                       value={option}
-                      className="h-4 w-4 appearance-none rounded-full border-2 border-[rgba(11,33,71,0.30)] bg-white checked:border-[#0B2147] checked:bg-[#0B2147] focus:ring-2 focus:ring-[#0B2147]/20 focus:outline-hidden cursor-pointer transition-all duration-150"
+                      className="h-4 w-4 appearance-none rounded-full border-2 border-[rgba(11,33,71,0.25)] bg-white checked:border-[#0B2147] checked:bg-[radial-gradient(circle,#0B2147_4px,transparent_4px)] focus:ring-2 focus:ring-[#0B2147]/20 focus:outline-hidden cursor-pointer transition-all duration-150"
                       {...register('gender')}
                     />
                     {option}
@@ -372,7 +372,7 @@ export const Register: React.FC = () => {
                 </div>
                 <textarea
                   id="address"
-                  rows={2}
+                  rows={1}
                   placeholder="Enter complete residential address"
                   className={`w-full min-h-[70px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] pl-[44px] pr-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
                   errors.address
@@ -487,7 +487,7 @@ export const Register: React.FC = () => {
             </div>
           </section>
 
-          <div className="flex flex-col gap-1.5 pt-2.5 border-t border-slate-100">
+          <div className="flex flex-col gap-1 pt-2 border-t border-slate-100">
             <div className="flex flex-col gap-0">
               <label className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-200/60 bg-slate-50 px-3.5 py-1.5 transition-colors">
                 <input
