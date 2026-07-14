@@ -23,60 +23,47 @@
   body {
     @apply text-slate-900 antialiased font-sans;
 
-    /* Brand navy base — premium deep backdrop for luminous warm glows */
-    background-color: #0B2147;
+    /* Warm cream base — the noise grain renders as warm peachy/amber on this */
+    background-color: #FCF3E8;
 
     background-image:
 
-      /* Organic grain — visible texture for depth and sophistication */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+      /* Organic noise/mesh — peachy grain visible without dark suppression */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E"),
 
-      /* Primary warm luminous glow — large amber/peach bloom from upper-left */
+      /* Warm peach/cream bloom — upper-left luminous zone */
       radial-gradient(
-        ellipse 130% 100% at -10% -20%,
-        rgba(255, 220, 175, 0.28) 0%,
-        rgba(255, 200, 155, 0.16) 20%,
-        rgba(230, 185, 140, 0.09) 38%,
-        rgba(200, 170, 130, 0.05) 50%,
-        transparent 65%
+        ellipse 80% 65% at 10% 5%,
+        rgba(255, 242, 230, 0.50) 0%,
+        rgba(250, 225, 200, 0.20) 35%,
+        transparent 60%
       ),
 
-      /* Secondary warm glow — soft cream/peach from upper-center */
+      /* Warm amber glow — upper-right, subtle warmth */
       radial-gradient(
-        ellipse 85% 70% at 30% 0%,
-        rgba(255, 235, 210, 0.14) 0%,
-        rgba(240, 210, 175, 0.07) 35%,
+        ellipse 65% 55% at 83% 10%,
+        rgba(248, 232, 215, 0.30) 0%,
+        rgba(240, 215, 190, 0.12) 35%,
         transparent 55%
       ),
 
-      /* Tertiary warm accent — subtle amber kiss from top-right */
+      /* Soft warm center — bridges the upper glows */
       radial-gradient(
-        ellipse 60% 65% at 100% 5%,
-        rgba(255, 215, 170, 0.10) 0%,
-        transparent 45%
-      ),
-
-      /* Deep navy concentration — bottom-left anchor */
-      radial-gradient(
-        ellipse 65% 55% at 20% 105%,
-        rgba(5, 12, 28, 0.30) 0%,
-        transparent 52%
-      ),
-
-      /* Deep navy concentration — bottom-right anchor */
-      radial-gradient(
-        ellipse 70% 60% at 85% 105%,
-        rgba(5, 12, 28, 0.25) 0%,
+        ellipse 60% 45% at 50% 38%,
+        rgba(242, 220, 200, 0.18) 0%,
         transparent 50%
       ),
 
-      /* Overall direction — reinforce warm-to-cool diagonal sweep */
+      /* Brand navy rising from bottom — light to deep, warm to cool */
       linear-gradient(
-        155deg,
-        rgba(255, 240, 220, 0.06) 0%,
-        transparent 40%,
-        rgba(5, 12, 28, 0.10) 70%,
-        rgba(5, 12, 28, 0.20) 100%
+        170deg,
+        transparent 38%,
+        rgba(11, 33, 71, 0.08) 52%,
+        rgba(11, 33, 71, 0.20) 62%,
+        rgba(11, 33, 71, 0.40) 72%,
+        rgba(11, 33, 71, 0.65) 84%,
+        rgba(11, 33, 71, 0.88) 93%,
+        #0B2147 100%
       );
 
     background-size:
@@ -84,13 +71,9 @@
       100% 100%,
       100% 100%,
       100% 100%,
-      100% 100%,
-      100% 100%,
       100% 100%;
     background-repeat:
       repeat,
-      no-repeat,
-      no-repeat,
       no-repeat,
       no-repeat,
       no-repeat,
