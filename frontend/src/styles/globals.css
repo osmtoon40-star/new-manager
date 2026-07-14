@@ -21,7 +21,9 @@
 /* Custom Base styles */
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased font-sans;
+    @apply text-slate-900 antialiased font-sans;
+    background: linear-gradient(160deg, #f2f7ff 0%, #f8fbff 40%, #f0f5fa 100%);
+    background-attachment: fixed;
   }
 }
 

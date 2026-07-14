@@ -99,11 +99,19 @@ const handleSubmit = async (e: React.FormEvent) => {
   const passwordDirty = password.length > 0;
 
   return (
+    <>
+      {/* Background accents */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-24 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(11,33,71,0.03)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute -bottom-32 right-1/4 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(14,140,235,0.02)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(11,33,71,0.015)_0%,transparent_70%)] blur-3xl" />
+      </div>
+
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
-      className="w-full max-w-[640px] bg-white rounded-[22px] shadow-[0_8px_32px_rgb(0,0,0,0.08)] border border-slate-100 p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+      className="w-full max-w-[640px] bg-white rounded-[22px] shadow-[0_20px_60px_-15px_rgba(11,33,71,0.10)] border border-[rgba(11,33,71,0.06)] p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_30px_70px_-15px_rgba(11,33,71,0.14)]"
     >
       {/* ── LEFT: Login Form ── */}
       <div className="lg:col-span-8 flex flex-col justify-center gap-5 py-1 sm:px-2">
@@ -214,7 +222,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       </div>
 
       {/* ── RIGHT: Intro Panel ── */}
-      <div className="lg:col-span-4 rounded-[18px] p-6 lg:p-8 pl-4 lg:pl-5 flex flex-col gap-6 bg-gradient-to-br from-white via-slate-50 to-slate-100 border border-slate-200/60 overflow-hidden">
+      <div className="lg:col-span-4 rounded-[18px] p-6 lg:p-8 pl-4 lg:pl-5 flex flex-col gap-6 bg-gradient-to-br from-[#f5f9ff] via-[#f0f5fe] to-[#eaf1fb] border border-[rgba(11,33,71,0.06)] shadow-[0_4px_12px_rgba(11,33,71,0.05)] overflow-hidden">
         <div className="flex flex-col gap-4">
           <h2 className="text-[26px] font-extrabold text-slate-950 leading-tight">
             Sign in to your workspace
@@ -230,6 +238,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
       </div>
     </motion.div>
+    </>
   );
 };
 
