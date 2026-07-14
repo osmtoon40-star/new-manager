@@ -59,14 +59,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={error ? 'true' : 'false'}
             aria-describedby={error ? errorId : undefined}
             className={`
-              block w-full rounded-lg border text-[13px] font-medium transition-all outline-hidden
+              block w-full rounded-lg border text-[13px] font-medium transition-all duration-200 ease-out outline-hidden
               h-[44px] ${icon ? 'pl-[44px]' : 'pl-[18px]'} pr-[18px]
               placeholder:text-[13px] placeholder:font-normal placeholder:text-[#94A3B8]
               ${error 
-                ? 'border-red-500 text-red-900 bg-white focus:border-red-500 focus:ring-2 focus:ring-red-100' 
+                ? 'border-red-400 text-red-900 bg-white focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(239,68,68,0.10)]' 
                 : success
-                  ? 'border-emerald-500 text-slate-900 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100'
-                  : 'border-[rgba(148,163,184,0.30)] text-slate-900 bg-white hover:border-[rgba(148,163,184,0.55)] focus:border-[#0B2147] focus:ring-2 focus:ring-[rgba(37,99,235,0.10)] focus:shadow-[0_1px_3px_rgba(11,33,71,0.05)]'
+                  ? 'border-emerald-400 text-slate-900 bg-white focus:border-emerald-500 focus:shadow-[0_0_0_3px_rgba(16,185,129,0.10)]'
+                  : 'border-[#D6E0EE] text-slate-900 bg-white hover:border-[#B0C4DE] focus:border-[#0B2147] focus:shadow-[0_0_0_3px_rgba(11,33,71,0.08),0_1px_4px_rgba(11,33,71,0.06)]'
               }
               disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed
               ${className}

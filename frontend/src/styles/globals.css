@@ -22,21 +22,62 @@
 @layer base {
   body {
     @apply text-slate-900 antialiased font-sans;
-    background-color: #07152E;
+
+    /* Warm-toned light-to-deep gradient with visible organic noise/mesh */
+    background-color: #FCF3E8;
+
     background-image:
-      /* Center illumination — brighter behind the card */
-      radial-gradient(ellipse at 50% 50%, rgba(22, 62, 122, 0.35) 0%, rgba(18, 55, 110, 0.12) 25%, transparent 65%),
-      /* Top-left soft ambient glow */
-      radial-gradient(ellipse at 15% 10%, rgba(18, 55, 110, 0.15) 0%, transparent 55%),
-      /* Bottom-right deeper shadow */
-      radial-gradient(ellipse at 85% 95%, rgba(11, 33, 71, 0.25) 0%, transparent 50%),
-      /* Edge darkening — diagonal light falloff */
-      linear-gradient(160deg, rgba(7,21,46,0.4) 0%, transparent 25%, transparent 75%, rgba(7,21,46,0.3) 100%);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+
+      /* Visible organic grain — warm peachy/amber mesh */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+
+      /* Warm peach/amber glow — upper-left bright zone */
+      radial-gradient(
+        ellipse 85% 75% at 8% 5%,
+        rgba(255, 238, 220, 0.65) 0%,
+        rgba(250, 225, 200, 0.20) 40%,
+        transparent 65%
+      ),
+
+      /* Gentle warm mid-section */
+      radial-gradient(
+        ellipse 60% 50% at 50% 45%,
+        rgba(242, 215, 190, 0.20) 0%,
+        transparent 55%
+      ),
+
+      /* Deeper warm bottom-right anchor */
+      radial-gradient(
+        ellipse 70% 65% at 90% 95%,
+        rgba(218, 178, 140, 0.18) 0%,
+        transparent 50%
+      ),
+
+      /* Light-to-deep vertical transition */
+      linear-gradient(
+        180deg,
+        rgba(255, 248, 238, 0.30) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(210, 170, 130, 0.08) 100%
+      );
+
+    background-size:
+      400px 400px,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+    background-repeat:
+      repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat,
+      no-repeat;
     background-attachment: fixed;
   }
 }
+
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
@@ -57,15 +98,15 @@
   width: 100% !important;
 }
 
-/* Smooth transition defaults for inputs */
+/* ── Premium transition defaults ── */
 input, select, textarea, button {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-duration: 200ms;
 }
 
 /* ── Form Field Border Enhancement ── */
-/* Default border: light blue-gray for a clean, premium look */
+/* Default: clean, premium 1px border — not too harsh */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -76,11 +117,13 @@ input[type="date"],
 input:not([type]),
 select,
 textarea {
-  border-color: rgba(148, 163, 184, 0.30) !important;
-  border-width: 1.5px !important;
+  border-color: #D6E0EE !important;
+  border-width: 1px !important;
+  transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Hover state: slightly more visible border */
+/* Hover: slightly richer border — still soft */
 input[type="text"]:hover,
 input[type="email"]:hover,
 input[type="password"]:hover,
@@ -91,10 +134,10 @@ input[type="date"]:hover,
 input:not([type]):hover,
 select:hover,
 textarea:hover {
-  border-color: rgba(148, 163, 184, 0.55) !important;
+  border-color: #B0C4DE !important;
 }
 
-/* Focus state: brand blue border + soft blue glow ring */
+/* Focus: brand blue border + feather-light outer glow — no harsh ring */
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus,
@@ -106,11 +149,10 @@ input:not([type]):focus,
 select:focus,
 textarea:focus {
   border-color: #0B2147 !important;
-  border-width: 1.5px !important;
+  border-width: 1px !important;
   box-shadow:
-    0 0 0 1.5px rgba(37, 99, 235, 0.18),
-    0 0 0 4px rgba(37, 99, 235, 0.06),
-    0 1px 3px rgba(11, 33, 71, 0.05) !important;
+    0 0 0 3px rgba(11, 33, 71, 0.08),
+    0 1px 4px rgba(11, 33, 71, 0.06) !important;
   outline: none !important;
 }
 

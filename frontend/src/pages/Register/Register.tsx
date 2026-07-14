@@ -106,25 +106,17 @@ export const Register: React.FC = () => {
 
   return (
     <>
-      {/* Background accents */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-48 -left-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(214,227,248,0.06)_0%,transparent_65%)] blur-[120px]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[radial-gradient(ellipse_at_center,rgba(200,218,245,0.04)_0%,transparent_65%)] blur-[120px]" />
-        <div className="absolute -bottom-48 -right-32 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(190,210,240,0.03)_0%,transparent_65%)] blur-[120px]" />
-      </div>
-
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28 }}
-      className="w-full max-w-[1180px] bg-white rounded-[24px] shadow-[0_30px_80px_rgba(0,0,0,0.18),0_1px_3px_rgba(0,0,0,0.04)] border border-[rgba(255,255,255,0.06)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
-    >
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-[1180px] bg-[rgba(255,255,255,0.96)] backdrop-blur-[18px] rounded-[28px] shadow-[0_8px_32px_rgba(0,0,0,0.12),0_32px_80px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.8)_inset] border border-[rgba(203,213,228,0.55)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <div className="lg:col-span-8 flex flex-col gap-3.5 lg:pr-2">
-        <div className="flex flex-col gap-0.5 border-b border-slate-100 pb-3 mt-1">
-          <h1 className="text-[38px] font-extrabold text-[#0F172A] leading-tight tracking-tight">
+        <div className="flex flex-col gap-1.5 border-b border-slate-100/80 pb-3.5 mt-1">
+          <h1 className="text-[36px] font-extrabold text-[#0F172A] leading-[1.15] tracking-[-0.02em]">
             Create an account
           </h1>
-          <p className="text-[13px] font-normal text-[#64748B]">
+          <p className="text-[13px] font-normal text-[#4E6380] leading-relaxed">
             Enter details below to register the employee into the corporate HR database.
           </p>
         </div>
@@ -518,7 +510,7 @@ export const Register: React.FC = () => {
             <button
               type="submit"
               disabled={isPending}
-              className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2147] [background-image:linear-gradient(to_bottom,rgba(255,255,255,0.06),transparent)] hover:bg-[#0B2147]/90 px-8 text-[14px] font-semibold text-white shadow-[0_1px_3px_rgba(11,33,71,0.10)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(11,33,71,0.15),0_1px_3px_rgba(11,33,71,0.10)] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-400 cursor-pointer"
+              className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0B2147] [background-image:linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,transparent_100%)] hover:bg-[#0d2a56] px-8 text-[14px] font-semibold text-white shadow-[0_2px_8px_rgba(11,33,71,0.28),0_1px_2px_rgba(11,33,71,0.20)] transition-all duration-200 ease-out hover:-translate-y-[1px] hover:shadow-[0_6px_20px_rgba(11,33,71,0.32),0_2px_6px_rgba(11,33,71,0.18)] active:translate-y-0 active:scale-[0.99] active:shadow-[0_1px_4px_rgba(11,33,71,0.20)] disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none cursor-pointer"
             >
               {isPending ? (
                 <>
@@ -533,9 +525,9 @@ export const Register: React.FC = () => {
               )}
             </button>
 
-            <p className="text-center text-[13px] text-slate-500 pb-1">
+            <p className="text-center text-[13px] text-[#4E6380] leading-relaxed pb-1">
               Already have an account?{' '}
-              <Link className="text-[14px] font-semibold text-blue-600 underline hover:text-blue-700" to="/login">
+              <Link className="text-[13px] font-semibold text-[#0B2147] underline underline-offset-2 hover:text-blue-700 transition-colors duration-200" to="/login">
                 Log In
               </Link>
             </p>
@@ -543,17 +535,17 @@ export const Register: React.FC = () => {
         </form>
       </div>
 
-      <div className="lg:col-span-4 rounded-[20px] p-6 lg:p-9 flex flex-col gap-6 bg-gradient-to-br from-[#eef4fe] via-[#f3f8ff] to-[#e6effa] border border-[rgba(37,99,235,0.06)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_12px_rgba(11,33,71,0.08),0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_6px_16px_rgba(11,33,71,0.12),0_1px_3px_rgba(0,0,0,0.08)]">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-[38px] font-extrabold text-slate-950 leading-tight">
+      <div className="lg:col-span-4 rounded-[22px] p-6 lg:p-9 flex flex-col gap-6 bg-gradient-to-br from-white via-[#f4f8ff] to-[#e8f0fb] border border-[rgba(203,213,228,0.50)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_4px_16px_rgba(11,33,71,0.07),0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-250 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.90),0_8px_24px_rgba(11,33,71,0.10),0_1px_3px_rgba(0,0,0,0.06)]">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-[34px] font-extrabold text-slate-950 leading-[1.15] tracking-[-0.02em]">
             Employee Registration
           </h2>
-          <p className="text-[15px] font-medium text-slate-600 max-w-[320px]">
+          <p className="text-[13.5px] font-medium text-[#4E6380] leading-relaxed max-w-[300px]">
             Create your employee account securely in under a minute.
           </p>
         </div>
 
-        <div className="mt-2">
+        <div className="mt-2 scale-[1.08] origin-bottom">
           <AuthPanelIllustration />
         </div>
       </div>

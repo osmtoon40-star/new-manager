@@ -41,12 +41,12 @@ export const ProfileUpload: React.FC<ProfileUploadProps> = ({
         {...getRootProps()}
         className={`
           group relative flex items-center gap-4 rounded-2xl border-2 border-dashed
-          px-4 py-3 cursor-pointer transition-all duration-200 overflow-hidden
+          px-4 py-3 cursor-pointer transition-all duration-200 ease-out overflow-hidden
           ${isDragActive
-            ? 'border-blue-500 bg-blue-50 scale-[1.01]'
+            ? 'border-[#0B2147]/50 bg-blue-50/60 scale-[1.01]'
             : hasPhoto
               ? 'border-emerald-300 bg-emerald-50/30 hover:border-emerald-400 hover:bg-emerald-50/50'
-              : 'border-slate-200 bg-gradient-to-br from-slate-50 to-blue-50/40 hover:border-blue-300 hover:bg-blue-50/50'
+              : 'border-[#C8D8EC] bg-gradient-to-br from-slate-50 to-blue-50/40 hover:border-[#0B2147]/30 hover:bg-blue-50/40'
           }
         `}
       >
