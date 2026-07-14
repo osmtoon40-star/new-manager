@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Loader2, ArrowRight } from 'lucide-react';
+import { Loader2, ArrowRight, User, Mail, Hash, MapPin, Lock, Shield } from 'lucide-react';
 
 import { registerSchema, type RegisterFormFields } from '../../schemas/registerSchema';
 import { registerEmployee } from '../../services/employeeService';
@@ -18,7 +18,7 @@ import AuthPanelIllustration from '../../components/illustrations/AuthPanelIllus
 import { GENDER_OPTIONS, NATIONALITY_OPTIONS, COUNTRY_OPTIONS, INDIA_STATE_OPTIONS, US_STATE_OPTIONS, UK_STATE_OPTIONS, CANADA_STATE_OPTIONS, AUSTRALIA_STATE_OPTIONS } from '../../constants';
 
 const sec = 'flex flex-col gap-1.5';
-const secTitle = 'text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 border-b border-slate-100 pb-0.5';
+const secTitle = 'flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-slate-400 border-b border-slate-100 pb-0.5';
 const grid2 = 'grid grid-cols-2 gap-x-2 gap-y-1.5';
 const grid3 = 'grid grid-cols-3 gap-x-2 gap-y-1.5';
 
@@ -136,13 +136,14 @@ export const Register: React.FC = () => {
           />
 
           <section className={sec}>
-            <h3 className={secTitle}>1. Personal Information</h3>
+            <h3 className={secTitle}><User className="h-3 w-3" /> 1. Personal Information</h3>
 
             <div className={grid3}>
               <Input
                 label="First Name"
                 placeholder="First name"
                 required
+                icon={<User className="h-4 w-4" />}
                 error={errors.firstName?.message?.toString()}
                 success={!!(dirtyFields.firstName && !errors.firstName)}
                 {...register('firstName')}
@@ -194,6 +195,7 @@ export const Register: React.FC = () => {
                 label="Last Name"
                 placeholder="Last name"
                 required
+                icon={<User className="h-4 w-4" />}
                 error={errors.lastName?.message?.toString()}
                 success={!!(dirtyFields.lastName && !errors.lastName)}
                 {...register('lastName')}
@@ -252,21 +254,25 @@ export const Register: React.FC = () => {
               <span className="text-[13px] font-semibold text-slate-700 flex items-center gap-0.5">
                 Gender <span className="font-bold text-red-500" aria-hidden="true">*</span>
               </span>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 px-4 bg-slate-50 border border-slate-200/60 rounded-full min-h-[40px]">
-                {GENDER_OPTIONS.map((option) => (
-                  <label
-                    key={option}
-                    className="flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-slate-700 select-none"
-                  >
-                    <input
-                      type="radio"
-                      value={option}
-                      className="h-3.5 w-3.5 border-[rgba(11,33,71,0.30)] text-[#0B2147] focus:ring-[#0B2147] cursor-pointer accent-[#0B2147]"
-                      {...register('gender')}
-                    />
-                    <span>{option}</span>
-                  </label>
-                ))}
+              <div className="grid grid-cols-3 gap-2">
+                {GENDER_OPTIONS.map((option) => {
+                  const Icon = option === 'Male' ? User : option === 'Female' ? User : User;
+                  return (
+                    <label
+                      key={option}
+                      className="relative flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-[12px] font-semibold text-slate-600 transition-all duration-200 has-[:checked]:border-[#0B2147] has-[:checked]:bg-[#0B2147]/5 has-[:checked]:text-[#0B2147] has-[:checked]:shadow-sm hover:border-slate-300"
+                    >
+                      <input
+                        type="radio"
+                        value={option}
+                        className="sr-only"
+                        {...register('gender')}
+                      />
+                      <Icon className="h-5 w-5 text-slate-400 has-[:checked]:text-[#0B2147]" />
+                      <span>{option}</span>
+                    </label>
+                  );
+                })}
               </div>
               {errors.gender && (
                 <p className="text-[11px] font-medium text-red-500 mt-0.5 pl-1" role="alert">
@@ -277,7 +283,7 @@ export const Register: React.FC = () => {
           </section>
 
           <section className={sec}>
-            <h3 className={secTitle}>2. Contact Information</h3>
+            <h3 className={secTitle}><Mail className="h-3 w-3" /> 2. Contact Information</h3>
 
             <div className={grid2}>
               <Input
@@ -285,6 +291,7 @@ export const Register: React.FC = () => {
                 type="email"
                 placeholder="name@company.com"
                 required
+                icon={<Mail className="h-4 w-4" />}
                 error={errors.workEmail?.message?.toString()}
                 success={!!(dirtyFields.workEmail && !errors.workEmail)}
                 inputProps={{
@@ -361,11 +368,15 @@ export const Register: React.FC = () => {
               <label className="flex items-center gap-0.5 text-[13px] font-semibold text-slate-700" htmlFor="address">
                 Street Address <span className="font-bold text-red-500" aria-hidden="true">*</span>
               </label>
-              <textarea
-                id="address"
-                rows={2}
-                placeholder="Enter complete residential address"
-                className={`w-full min-h-[70px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] px-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
+              <div className="relative">
+                <div className="absolute left-[18px] top-3 pointer-events-none text-slate-400 z-10">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <textarea
+                  id="address"
+                  rows={2}
+                  placeholder="Enter complete residential address"
+                  className={`w-full min-h-[70px] resize-y rounded-lg border border-[rgba(148,163,184,0.30)] pl-[44px] pr-[18px] py-[10px] text-[13px] font-medium text-[#0F172A] outline-hidden transition-all placeholder:text-[13px] placeholder:text-[#94A3B8] leading-6 ${
                   errors.address
                     ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-100'
                     : dirtyFields.address && !errors.address
@@ -383,6 +394,7 @@ export const Register: React.FC = () => {
                 }}
                 {...register('address')}
               />
+              </div>
               <AnimatePresence>
                 {errors.address && (
                   <motion.p
@@ -430,6 +442,7 @@ export const Register: React.FC = () => {
                 label="Postal Code"
                 placeholder="Postal code"
                 required
+                icon={<Hash className="h-4 w-4" />}
                 inputProps={{
                   maxLength: selectedCountry === 'India (Indian)' ? 6 : 10,
                   onBeforeInput: (e: React.FormEvent<HTMLInputElement> & { data?: string }) => {
@@ -453,7 +466,7 @@ export const Register: React.FC = () => {
           </section>
 
           <section className={sec}>
-            <h3 className={secTitle}>3. Account Security</h3>
+            <h3 className={secTitle}><Shield className="h-3 w-3" /> 3. Account Security</h3>
             <div className={grid2}>
               <PasswordInput
                 label="Password"
@@ -468,6 +481,7 @@ export const Register: React.FC = () => {
                 type="password"
                 placeholder="Confirm password"
                 required
+                icon={<Lock className="h-4 w-4" />}
                 error={errors.confirmPassword?.message?.toString()}
                 success={!!(dirtyFields.confirmPassword && !errors.confirmPassword)}
                 {...register('confirmPassword')}
