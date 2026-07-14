@@ -117,7 +117,7 @@ export const Register: React.FC = () => {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
-      className="w-full max-w-[1180px] bg-white rounded-[24px] shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.05),0_32px_80px_rgba(37,99,235,0.10)] border border-[rgba(37,99,235,0.08)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06),0_40px_100px_rgba(37,99,235,0.12)]"
+      className="w-full max-w-[1180px] bg-white rounded-[24px] shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.05),0_32px_80px_rgba(37,99,235,0.10)] border border-[rgba(37,99,235,0.08)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
     >
       <div className="lg:col-span-8 flex flex-col gap-3.5 lg:pr-2">
         <div className="flex flex-col gap-0.5 border-b border-slate-100 pb-3 mt-1">
@@ -264,7 +264,7 @@ export const Register: React.FC = () => {
                 {GENDER_OPTIONS.map((option) => (
                   <label
                     key={option}
-                    className="flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-slate-700 hover:text-[#0F172A] select-none"
+                    className="flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-slate-700 select-none"
                   >
                     <input
                       type="radio"
@@ -485,7 +485,7 @@ export const Register: React.FC = () => {
 
           <div className="flex flex-col gap-2 pt-3 border-t border-slate-100">
             <div className="flex flex-col gap-0.5">
-              <label className="flex cursor-pointer items-center gap-2.5 rounded-full border border-slate-200/60 bg-slate-50 px-4 py-2 hover:bg-blue-50/40 hover:border-blue-200 transition-colors">
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-full border border-slate-200/60 bg-slate-50 px-4 py-2 transition-colors">
                 <input
                   type="checkbox"
                   className="h-4 w-4 cursor-pointer rounded border-[rgba(11,33,71,0.30)] text-[#0B2147] focus:ring-[#0B2147] accent-[#0B2147]"
